@@ -1,0 +1,371 @@
+html {
+  scroll-behavior: smooth;
+  font-family: var(--font-sans);
+  background-color: var(--color-bg);
+  color: var(--color-ink-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+  max-width: 100%;
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-bg);
+  color: var(--color-ink-body);
+  font-family: var(--font-sans);
+  font-size: var(--text-body);
+  line-height: 1.65;
+  overflow-x: clip;
+  max-width: 100%;
+}
+
+section[id] {
+  scroll-margin-top: 16px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+/* Cegah auto-zoom pada fokus input di browser mobile */
+@media (max-width: 639px) {
+  input,
+  textarea,
+  select {
+    font-size: 16px !important;
+  }
+}
+
+/* Container & Padding Section Seragam (Mobile-First: px-5, py-14 md:py-20) */
+.azure-container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1.25rem;  /* 20px = px-5 */
+  padding-right: 1.25rem;
+}
+
+@media (min-width: 640px) {
+  .azure-container {
+    padding-left: 2rem;   /* 32px */
+    padding-right: 2rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .azure-container {
+    padding-left: 3rem;   /* 48px */
+    padding-right: 3rem;
+  }
+}
+
+.azure-section {
+  padding-top: 3.5rem;    /* 56px = py-14 */
+  padding-bottom: 3.5rem;
+}
+
+@media (min-width: 768px) {
+  .azure-section {
+    padding-top: 5rem;    /* 80px = md:py-20 */
+    padding-bottom: 5rem;
+  }
+}
+
+.azure-tabular {
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+/* Transisi Cover Editorial 3D Book-Page Turn Murni GPU */
+.azure-cover-layer {
+  will-change: transform, opacity;
+  transform-origin: left center;
+  transform: perspective(1800px) translate3d(0, 0, 0) rotateY(0deg) scale(1);
+  opacity: 1;
+  backface-visibility: hidden;
+  box-shadow: 24px 0 64px rgba(15, 30, 54, 0.14);
+  transition:
+    transform var(--dur-cover) var(--ease-page),
+    opacity 460ms var(--ease-editorial) 680ms;
+}
+
+.azure-cover-layer::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 30;
+  background: linear-gradient(90deg, rgba(15, 30, 54, 0) 78%, rgba(15, 30, 54, 0.12) 95%, rgba(255, 255, 255, 0.45) 100%);
+  opacity: 0;
+  transition: opacity 420ms var(--ease-editorial);
+}
+
+.azure-cover-layer-exit {
+  transform: perspective(1800px) translate3d(-104%, 0, 0) rotateY(-18deg) scale(0.96);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.azure-cover-layer-exit::after {
+  opacity: 1;
+}
+
+.azure-cover-photo {
+  transform: scale(1);
+  animation: azureCoverPhotoSettle 2600ms var(--ease-editorial) both;
+  transition: transform var(--dur-cover) var(--ease-page);
+}
+
+.azure-cover-layer-exit .azure-cover-photo {
+  transform: scale(1.07);
+}
+
+.azure-cover-content {
+  transform: translate3d(0, 0, 0);
+  opacity: 1;
+  transition:
+    transform 560ms var(--ease-editorial) 140ms,
+    opacity 420ms var(--ease-editorial) 240ms;
+}
+
+.azure-cover-layer-exit .azure-cover-content {
+  transform: translate3d(-12px, -10px, 0);
+  opacity: 0;
+}
+
+@keyframes azureCoverPhotoSettle {
+  0% {
+    transform: scale(1.1);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes azureEditorialRise {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 28px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes azureMaskLineRise {
+  0% {
+    opacity: 0.15;
+    transform: translate3d(0, 108%, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes azureSoftFade {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes azureStampHalo {
+  0% {
+    opacity: 0.6;
+    transform: scale(0.75);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.75);
+  }
+}
+
+.azure-arrive-rise {
+  animation: azureEditorialRise var(--dur-base) var(--ease-editorial) both;
+}
+
+.azure-mask-rise {
+  animation: azureMaskLineRise 920ms var(--ease-editorial) both;
+}
+
+.azure-arrive-fade {
+  animation: azureSoftFade 480ms var(--ease-editorial) both;
+}
+
+.azure-stamp-halo {
+  animation: azureStampHalo 1200ms var(--ease-editorial) 340ms both;
+}
+
+/* Silk Vellum Page-Turn Sheet untuk Lompatan Horizontal Antar Bab (Di Bawah BottomNav z-40) */
+.azure-page-turn-sheet {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: -10%;
+  width: 120%;
+  z-index: 30;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(232, 242, 252, 0.94) 12%,
+    rgba(255, 255, 255, 0.99) 50%,
+    rgba(232, 242, 252, 0.94) 88%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  transform: translate3d(105%, 0, 0);
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+/* Stagger Anak Reveal, Masked Headline, Clip-Path Photo Curtain & Lens Settle */
+.azure-stagger-item {
+  opacity: 0;
+  transform: translate3d(0, 30px, 0);
+  transition:
+    opacity var(--dur-base) var(--ease-editorial),
+    transform var(--dur-base) var(--ease-editorial);
+  transition-delay: var(--azure-delay, 0ms);
+}
+
+.azure-mask-item {
+  opacity: 0.1;
+  transform: translate3d(0, 108%, 0);
+  transition:
+    opacity 840ms var(--ease-editorial),
+    transform 920ms var(--ease-editorial);
+  transition-delay: var(--azure-delay, 0ms);
+}
+
+.azure-photo-curtain {
+  clip-path: inset(16% 0 0 0 round 20px);
+  transition: clip-path 1080ms var(--ease-editorial);
+  transition-delay: var(--azure-delay, 40ms);
+}
+
+.azure-photo-settle {
+  transform: scale(1.15);
+  transition: transform 1450ms var(--ease-editorial);
+  transition-delay: var(--azure-delay, 60ms);
+}
+
+.azure-photo-settle-bleed {
+  transform: scale(1.16);
+  transition: transform 1450ms var(--ease-editorial);
+  transition-delay: var(--azure-delay, 60ms);
+}
+
+[data-visible='true'] .azure-stagger-item,
+[data-visible='true'] .azure-mask-item {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+[data-visible='true'] .azure-photo-curtain {
+  clip-path: inset(0 0 0 0 round 20px);
+}
+
+[data-visible='true'] .azure-photo-settle {
+  transform: scale(1);
+}
+
+[data-visible='true'] .azure-photo-settle-bleed {
+  transform: scale(1.06);
+}
+
+/* Variasi Tombol (Hover Hanya untuk Pointer Desktop) */
+.azure-btn-primary {
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
+  border: 1px solid transparent;
+  box-shadow: var(--shadow-card);
+  transition:
+    background-color var(--dur-fast) var(--ease-editorial),
+    transform 180ms var(--ease-editorial);
+}
+
+.azure-btn-secondary {
+  background-color: var(--color-surface);
+  color: var(--color-ink);
+  border: 1px solid var(--color-border-strong);
+  transition:
+    background-color var(--dur-fast) var(--ease-editorial),
+    border-color var(--dur-fast) var(--ease-editorial),
+    color var(--dur-fast) var(--ease-editorial),
+    transform 180ms var(--ease-editorial);
+}
+
+.azure-btn-white {
+  background-color: var(--color-surface);
+  color: var(--color-primary);
+  border: 1px solid transparent;
+  box-shadow: var(--shadow-card);
+  transition:
+    background-color var(--dur-fast) var(--ease-editorial),
+    transform 180ms var(--ease-editorial);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .azure-btn-primary:hover:not(:disabled) {
+    background-color: var(--color-primary-hover);
+  }
+  .azure-btn-secondary:hover:not(:disabled) {
+    background-color: var(--color-surface-tint);
+    border-color: var(--color-primary);
+    color: var(--color-primary);
+  }
+  .azure-btn-white:hover:not(:disabled) {
+    background-color: var(--color-surface-tint);
+  }
+}
+
+/* Denyut Halus Indikator Audio */
+@keyframes azurePulseRing {
+  0% {
+    transform: scale(1);
+    opacity: 0.45;
+  }
+  100% {
+    transform: scale(1.36);
+    opacity: 0;
+  }
+}
+
+.azure-audio-pulse {
+  animation: azurePulseRing 2.6s var(--ease-editorial) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .azure-cover-layer-exit {
+    transform: translate3d(0, 0, 0);
+  }
+  .azure-cover-photo,
+  .azure-arrive-rise,
+  .azure-mask-rise,
+  .azure-arrive-fade,
+  .azure-stamp-halo {
+    animation: none !important;
+  }
+  .azure-stagger-item,
+  .azure-mask-item,
+  .azure-photo-curtain,
+  .azure-photo-settle,
+  .azure-photo-settle-bleed {
+    opacity: 1;
+    transform: none;
+    clip-path: none;
+    transition: none;
+  }
+  .azure-audio-pulse {
+    animation: none !important;
+  }
+}

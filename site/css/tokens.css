@@ -1,0 +1,86 @@
+:root {
+  /* Warna & Permukaan */
+  --color-bg:              #FFFFFF;
+  --color-surface:         #FFFFFF;
+  --color-surface-soft:    #F4F8FD;
+  --color-surface-tint:    #E8F2FC;
+  --color-sky-hero:        #D6E8FA;
+
+  /* Tinta & Teks */
+  --color-ink:             #0F1E36;
+  --color-ink-body:        #47586E;
+  --color-ink-muted:       #73859C;
+  --color-on-primary:      #FFFFFF;
+  --color-on-primary-soft: rgba(255, 255, 255, 0.84);
+
+  /* Aksen Utama (Cobalt Blue) */
+  --color-primary:         #1466C3;
+  --color-primary-hover:   #0F52A0;
+  --color-primary-deep:    #0C4385;
+  --color-primary-ring:    rgba(20, 102, 195, 0.22);
+
+  /* Status */
+  --color-success:         #0E7A5F;
+  --color-success-bg:      #ECF8F4;
+  --color-error:           #C83246;
+  --color-error-bg:        #FDF2F4;
+
+  /* Garis & Pembatas */
+  --color-border:          #E3ECF6;
+  --color-border-strong:   #C8DBF0;
+
+  /* Gradien Fungsional */
+  --gradient-sky-wash:      linear-gradient(180deg, #CFE4FA 0%, #EAF3FD 55%, #FFFFFF 100%);
+  --gradient-cobalt-banner: linear-gradient(135deg, #166FD4 0%, #1056AD 100%);
+  --scrim-photo-bottom:     linear-gradient(to top, rgba(11, 24, 44, 0.78) 0%, rgba(11, 24, 44, 0.28) 48%, rgba(11, 24, 44, 0) 100%);
+  --scrim-hero-left:        linear-gradient(90deg, rgba(244, 248, 253, 0.96) 0%, rgba(244, 248, 253, 0.84) 48%, rgba(244, 248, 253, 0.10) 100%);
+  --scrim-hero-mobile:      linear-gradient(180deg, rgba(244, 248, 253, 0.94) 0%, rgba(244, 248, 253, 0.78) 52%, rgba(15, 30, 54, 0.22) 100%);
+
+  /* Tipografi */
+  --font-sans:     "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-script:   "Dancing Script", Georgia, cursive;
+  --font-arabic:   "Amiri", "Noto Naskh Arabic", serif;
+
+  --text-hero:      clamp(2.25rem, 7vw, 3.75rem);
+  --text-script-lg: clamp(2.35rem, 7vw, 4rem);
+  --text-h2:        clamp(1.625rem, 4.2vw, 2.25rem);
+  --text-h3:        clamp(1.125rem, 2.4vw, 1.3125rem);
+  --text-numeral:   clamp(1.875rem, 5.5vw, 2.75rem);
+  --text-lead:      0.96875rem; /* 15.5px */
+  --text-body:      0.9375rem;  /* 15px */
+  --text-small:     0.8125rem;  /* 13px */
+  --text-badge:     0.75rem;    /* 12px */
+  --text-kicker:    0.6875rem;  /* 11px */
+  --text-arabic:    clamp(1.55rem, 5vw, 2.15rem);
+
+  /* Spasi, Radius & Bayangan Seragam */
+  --container-max: 1080px;
+  --bottom-nav-h:  68px;
+
+  --radius-sm:     12px;   /* input, item daftar Guestbook, kotak Countdown */
+  --radius-md:     12px;
+  --radius-card:   20px;   /* seluruh kartu utama */
+  --radius-banner: 20px;   /* seragam dengan kartu utama */
+  --radius-pill:   9999px; /* tombol, badge, BottomNav, AudioControl */
+
+  --shadow-card:   0 6px 20px -4px rgba(15, 30, 54, 0.05), 0 2px 6px -1px rgba(15, 30, 54, 0.03);
+  --shadow-nav:    0 10px 28px -6px rgba(15, 30, 54, 0.14), 0 2px 6px rgba(15, 30, 54, 0.05);
+
+  /* Gerak */
+  --ease-smooth:    cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-editorial: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-page:      cubic-bezier(0.72, 0, 0.22, 1);
+  --dur-fast:       240ms;
+  --dur-base:       920ms;
+  --dur-slow:       1150ms;
+  --dur-cover:      1150ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-fast:  120ms;
+    --dur-base:  140ms;
+    --dur-slow:  150ms;
+    --dur-cover: 150ms;
+  }
+}
